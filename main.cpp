@@ -5,7 +5,7 @@
 #include <map>
 #include <ctime>
 #include <Windows.h>
-#include <algorithm> // Добавлено для std::find
+#include <algorithm> 
 using namespace std;
 
 
@@ -56,7 +56,7 @@ public:
     map<string, bool> testCompleted;
     map<string, int> lastQuestionIndex;
 
-    Test() : questionCount(0) {} // Инициализация questionCount
+    Test() : questionCount(0) {} 
 
     Test(string n, int count) : name(n), questionCount(count) {}
 
@@ -99,7 +99,7 @@ public:
         password = encrypt(p); // Сохраняем зашифрованный пароль
     }
 
-    bool checkPassword(string p) const { // Добавлен const
+    bool checkPassword(string p) const {
         string decrypted = decrypt(password);
         return decrypted == p;
     }
@@ -177,15 +177,15 @@ public:
         system("cls");
     }
 
-    bool checkAdminExists() const { // Добавлен const
+    bool checkAdminExists() const { 
         return adminCreated;
     }
 
-    bool adminLogin(string login, string pass) const { // Добавлен const
+    bool adminLogin(string login, string pass) const { 
         return (admin.login == login && admin.checkPassword(pass));
     }
 
-    string getAdminName() const { // Добавлен const
+    string getAdminName() const { 
         return admin.name;
     }
 
@@ -311,7 +311,7 @@ public:
                 cout << "Нет категорий!\n";
             }
             else {
-                for (size_t c = 0; c < categories.size(); c++) { // size_t вместо int
+                for (size_t c = 0; c < categories.size(); c++) { 
                     cout << "\nКатегория: " << categories[c].name << "\n";
                     cout << "------------------------\n";
 
@@ -819,7 +819,7 @@ public:
             cout << "У вас пока нет пройденных тестов.\n";
         }
         else {
-            for (size_t i = 0; i < guests[currentGuestIndex].testHistory.size(); i++) { // size_t вместо int
+            for (size_t i = 0; i < guests[currentGuestIndex].testHistory.size(); i++) {
                 cout << "\nТест: " << guests[currentGuestIndex].testHistory[i] << "\n";
                 cout << "Правильных: " << guests[currentGuestIndex].testCorrect[i] << "/" << guests[currentGuestIndex].testTotal[i] << "\n";
                 cout << "Процент: " << guests[currentGuestIndex].testPercent[i] << "%\n";
@@ -841,7 +841,7 @@ public:
         }
 
         cout << "\n=== ДОСТУПНЫЕ КАТЕГОРИИ ===\n";
-        for (size_t i = 0; i < categories.size(); i++) { // size_t вместо int
+        for (size_t i = 0; i < categories.size(); i++) { 
             cout << i + 1 << ". " << categories[i].name << "\n";
         }
         cout << "Выберите категорию: ";
@@ -865,7 +865,7 @@ public:
         }
 
         cout << "\nТЕСТЫ В КАТЕГОРИИ " << cat.name << ":\n";
-        for (size_t i = 0; i < cat.tests.size(); i++) { // size_t вместо int
+        for (size_t i = 0; i < cat.tests.size(); i++) { 
             cout << i + 1 << ". " << cat.tests[i].name << "\n";
         }
         cout << "Выберите тест: ";
